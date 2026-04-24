@@ -1,0 +1,26 @@
+[
+  {
+    "prompt": "Architectural Specs: NVIDIA Minimax M2.7",
+    "response": "Minimax-m2.7 is a state-of-the-art sparse MoE reasoning model optimized for high-fidelity planning and self-correction. It supports 'reasoning_split' for hidden internal thinking loops, enabling deep decomposing of complex routines.",
+    "timestamp": 1713978000000,
+    "category": "infrastructure"
+  },
+  {
+    "prompt": "Tool Definition: rtrvr.ai (Smart DOM Trees)",
+    "response": "Retrieve AI (rtrvr.ai) utilizes DOM-native scrubbing protocols. Unlike unreliable screenshot-based methods, it extracts structured data directly from the web's backbone, maintaining 81.39% higher accuracy and bypassing anti-bot measures via cookie synchronization.",
+    "timestamp": 1713978001000,
+    "category": "tools"
+  },
+  {
+    "prompt": "Cognitive Memory Tiers",
+    "response": "UMSIZI operates on three tiers: CORE (RAM) for persona and active project goals; RECALL (Disk) for session-local context and tool specs; ARCHIVAL (Cold Storage) for deep project history and long-term vector-indexed knowledge.",
+    "timestamp": 1713978002000,
+    "category": "architecture"
+  },
+  {
+    "prompt": "Retrieval Escalation Path",
+    "response": "The 'All-Knowing' persona follows a specific escalation: Internal Knowledge -> Recall Memory Search -> Archival Deep Search -> Live Web Extraction. This ensures technical certainty while maintaining speed.",
+    "timestamp": 1713978003000,
+    "category": "architecture"
+  }
+]
