@@ -1,24 +1,19 @@
 {
   "manifest_version": 3,
-  "name": "UMSIZI Omniscient Command",
-  "version": "1.0.0",
-  "description": "Stateful Cognitive Extension for the UMSIZI Intelligence System.",
+  "name": "UMABONAKUDE AI Agent",
+  "version": "1.1",
+  "description": "Agentic extension powered by the UMABONAKUDE Engine.",
   "permissions": [
     "activeTab",
     "storage",
     "scripting",
-    "contextMenus"
+    "tabs"
   ],
   "host_permissions": [
     "<all_urls>"
   ],
   "action": {
-    "default_popup": "popup.html",
-    "default_icon": {
-      "16": "icons/icon16.png",
-      "48": "icons/icon48.png",
-      "128": "icons/icon128.png"
-    }
+    "default_popup": "popup.html"
   },
   "background": {
     "service_worker": "background.js"

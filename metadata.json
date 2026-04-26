@@ -1,6 +1,6 @@
 {
   "name": "Remix: UMSIZI Omniscient Agent",
-  "description": "A stateful cognitive agent with tiered reasoning (NVIDIA Minimax/Ollama), persistent Memory OS, and DOM-native web dexterity.",
+  "description": "A stateful cognitive agent powered by the UMABONAKUDE engine with tiered reasoning (UMABONAKUDE/Ollama), persistent Memory OS, and DOM-native web dexterity.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "AI reasoning",

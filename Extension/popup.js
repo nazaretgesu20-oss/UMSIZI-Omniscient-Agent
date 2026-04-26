@@ -1,5 +1,5 @@
-// Change this to your deployed App URL
-const APP_URL = "https://ais-dev-a6cl6ydsknul4xsbl33zlj-359897101305.europe-west2.run.app"; 
+// popup.js - The Unified Controller (UI + Autonomy Trigger)
+const APP_URL = "https://ais-dev-ahdi5e7l5d6auvgxa5vj4v-359897101305.europe-west2.run.app"; 
 
 const chatArea = document.getElementById('chat-area');
 const input = document.getElementById('prompt-input');
@@ -11,7 +11,7 @@ const progressBar = document.getElementById('thinking-bar');
 
 async function appendMsg(role, text) {
   const div = document.createElement('div');
-  div.className = `msg msg-${role}`;
+  div.className = role === 'ai' ? 'msg msg-ai font-mono' : `msg msg-${role}`;
   div.textContent = text;
   chatArea.appendChild(div);
   chatArea.scrollTop = chatArea.scrollHeight;
@@ -21,63 +21,54 @@ async function fetchStatus() {
   try {
     const res = await fetch(`${APP_URL}/api/status`);
     const data = await res.json();
-    memoryDisplay.innerHTML = `<span class="memory-label">SYSTEM CORE</span> ${data.core || 'State isolated.'}`;
+    memoryDisplay.innerHTML = `<span class="memory-label">UMABONAKUDE CORE</span> ${data.core || 'State active.'}`;
   } catch (e) {
-    memoryDisplay.innerHTML = `<span class="memory-label">OFFLINE</span> Connection disrupted. Check App URL.`;
+    memoryDisplay.innerHTML = `<span class="memory-label">OFFLINE</span> Bridge disconnected.`;
   }
 }
 
-async function handleChat(prompt) {
-  if (!prompt.trim()) return;
-  
-  appendMsg('user', prompt);
+// 1. Unified Launch System
+sendBtn.onclick = async () => {
+  const userPrompt = input.value;
+  if (!userPrompt.trim()) return;
+
   input.value = '';
-  progressBar.style.width = '40%';
-  
-  try {
-    const res = await fetch(`${APP_URL}/api/chat`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt })
-    });
-    const data = await res.json();
-    appendMsg('ai', data.response);
-    fetchStatus();
-  } catch (e) {
-    appendMsg('ai', "⛬ Error bridge fail. Check your main app deployment.");
-  } finally {
-    progressBar.style.width = '0';
-  }
-}
+  appendMsg('user', userPrompt);
+  appendMsg('system', "Engaging Background Agent...");
+
+  // Send task to the background script for persistent loop
+  chrome.runtime.sendMessage({ type: "START_TASK", task: userPrompt }, (response) => {
+    appendMsg('ai', `⛬ ${response?.status || "Agent initialization failed."}`);
+  });
+};
 
 ghostBtn.onclick = async () => {
+  appendMsg('system', "Scan triggered. Checking visibility...");
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   
-  progressBar.style.width = '100%';
-  
-  chrome.scripting.executeScript({
-    target: { tabId: tab.id },
-    func: () => {
-      // Brutal DOM extraction logic
-      const bodyText = document.body.innerText.substring(0, 3000);
-      const title = document.title;
-      const url = window.location.href;
-      return { title, url, content: bodyText };
-    }
-  }, (results) => {
-    progressBar.style.width = '0';
-    if (results && results[0]) {
-      const { title, url, content } = results[0].result;
-      const prompt = `GHOST EXTRACTION: Target "${title}" at ${url}. Context: ${content}. What should we do with this?`;
-      handleChat(prompt);
+  chrome.tabs.sendMessage(tab.id, { action: "OBSERVE" }, (response) => {
+    if (response?.success) {
+      appendMsg('ai', `Observed ${response.dom?.length} interactive elements on "${response.title}".`);
+    } else {
+      appendMsg('ai', "Visibility failed. Content script may be inactive.");
     }
   });
 };
 
-syncBtn.onclick = fetchStatus;
+syncBtn.onclick = () => {
+    fetchStatus();
+    // Also clear agent state if user wants a hard reset
+    chrome.storage.local.set({ isAgentRunning: false }, () => {
+        appendMsg('system', "Agent state cleared (Forced Reset).");
+    });
+};
 
-sendBtn.onclick = () => handleChat(input.value);
-input.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleChat(input.value); } };
+input.onkeydown = (e) => { 
+  if (e.key === 'Enter' && !e.shiftKey) { 
+    e.preventDefault(); 
+    sendBtn.click(); 
+  } 
+};
 
 // Initial sync
 fetchStatus();

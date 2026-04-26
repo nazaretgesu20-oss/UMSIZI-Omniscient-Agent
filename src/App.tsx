@@ -195,7 +195,7 @@ export default function App() {
                 <Activity className="w-3 h-3" /> System Vitals
               </h2>
               <div className="space-y-3">
-                <VitalRow label="Minimax Tier" status="Active" color="text-green-400" />
+                <VitalRow label="UMABONAKUDE Tier" status="Active" color="text-green-400" />
                 <VitalRow label="Memory Recall" status="Syncing" color="text-cyan-400" />
                 <VitalRow label="Web Dexterity" status="Ready" color="text-indigo-400" />
               </div>

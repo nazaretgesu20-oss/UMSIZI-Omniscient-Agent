@@ -17,7 +17,7 @@ async function startServer() {
 
   // Cognitive API Endpoints
   app.post("/api/chat", async (req, res) => {
-    const { prompt } = req.body;
+    const { prompt, browserContext } = req.body;
     try {
       const keys = {
         nvidia: process.env.NVIDIA_API_KEY,
@@ -25,7 +25,7 @@ async function startServer() {
         rtrvr: process.env.RTRVR_API_KEY,
       };
       
-      const result = await umsiziRoute(prompt, keys, memoryOS);
+      const result = await umsiziRoute(prompt, keys, memoryOS, browserContext);
       
       // Save turn to RECALL memory
       memoryOS.saveMemory({ 
